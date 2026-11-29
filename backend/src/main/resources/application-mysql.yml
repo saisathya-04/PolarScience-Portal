@@ -1,0 +1,14 @@
+spring:
+  config:
+    activate:
+      on-profile: mysql
+  datasource:
+    url: ${DATABASE_URL:jdbc:mysql://localhost:3306/polarscience?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true}
+    driverClassName: com.mysql.cj.jdbc.Driver
+    username: ${DATABASE_USERNAME:root}
+    password: ${DATABASE_PASSWORD:root}
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
